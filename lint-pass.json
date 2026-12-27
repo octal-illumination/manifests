@@ -5,11 +5,11 @@
   "host": "Dev-General",
   "manifest": "rmx1992_lineage_24_0.xml",
   "pins": {
-    "device": "18a538967d9e38b836467b5f3ddbe3a10637a698",
+    "device": "5c5e9968d5059327d2b659914f71345c00ae1912",
     "kernel": "f73fe48dcbb7c263b7a12deab58e858f565a38aa",
     "vendor": "e803c2364f060d049ab8820be19ca39d644310f1"
   },
   "result": "pass",
   "result_line": "RESULT: 0 FAIL, 0 WARN, 2 INFO",
-  "ts": "2026-12-27T04:56:00+0530"
+  "ts": "2026-12-27T18:02:10+0530"
 }
