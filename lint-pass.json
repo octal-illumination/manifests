@@ -1,15 +1,15 @@
 {
-  "bundle_sha": "c290116ddc2d6276",
-  "gates": 133,
-  "gates_total": 133,
+  "bundle_sha": "eb5b8c0ed11d7c61",
+  "gates": 134,
+  "gates_total": 134,
   "host": "Dev-General",
   "manifest": "rmx1992_lineage_24_0.xml",
   "pins": {
-    "device": "5c5e9968d5059327d2b659914f71345c00ae1912",
-    "kernel": "f73fe48dcbb7c263b7a12deab58e858f565a38aa",
+    "device": "f21c1f47832b26b6e58442e73700fb6ab79f0e5e",
+    "kernel": "a70dde9d3dea3c995ed4a303c97b333980c8090c",
     "vendor": "e803c2364f060d049ab8820be19ca39d644310f1"
   },
   "result": "pass",
   "result_line": "RESULT: 0 FAIL, 0 WARN, 2 INFO",
-  "ts": "2026-12-27T18:02:10+0530"
+  "ts": "2026-12-27T20:58:08+0530"
 }
