@@ -12,7 +12,7 @@
 <manifest>
   <remote name="oi" fetch="https://github.com/octal-illumination" />
 
-  <project path="device/realme/X2" name="android_device_realme_X2" remote="oi" revision="f21c1f47832b26b6e58442e73700fb6ab79f0e5e" />
+  <project path="device/realme/X2" name="android_device_realme_X2" remote="oi" revision="b1561dac4f0c882658535d565deff80d032c2195" />
   <project path="kernel/realme/sm6150" name="android_kernel_realme_sm6150" remote="oi" revision="a8c72de66a8bff879b6615ba6a99d414e1e645d3" />
   <project path="vendor/realme/X2" name="android_vendor_realme_X2" remote="oi" revision="e803c2364f060d049ab8820be19ca39d644310f1" />
 </manifest>
