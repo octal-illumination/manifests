@@ -6,10 +6,10 @@
   "manifest": "rmx1992_lineage_24_0.xml",
   "pins": {
     "device": "319389f2e9917386e19c4870659971acac633f32",
-    "kernel": "b2e7a8b5eec6e484077dda1cdd78f0df2776b671",
+    "kernel": "391fa4dd4698bc690264fb416d662e52a0f51291",
     "vendor": "e803c2364f060d049ab8820be19ca39d644310f1"
   },
   "result": "pass",
   "result_line": "RESULT: 0 FAIL, 0 WARN, 1 INFO",
-  "ts": "2026-12-29T06:49:35+0530"
+  "ts": "2026-12-29T08:20:27+0530"
 }
