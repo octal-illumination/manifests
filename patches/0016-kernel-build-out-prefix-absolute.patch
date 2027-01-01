@@ -1,0 +1,27 @@
+# Note: This code is purely AI-generated.
+# P6-5 / P1-4: custom OUT_DIR (out-user, out-emu, ...) failed at generated_kernel_includes because
+# BoardConfigKernel.mk only made KERNEL_BUILD_OUT_PREFIX absolute when OUT_DIR_PREFIX == "out".
+# For any other relative OUT_DIR the Soong sbox kernel-headers rule got a relative O=, which
+# `make -C kernel/realme/sm6150` resolved inside the sandboxed kernel tree:
+#   make[1]: Entering '.../out-user/.../sbox/.../kernel/realme/sm6150/out-user/...'
+#   scripts/Makefile.ubsan: No such file or directory
+# Make the prefix absolute for every relative OUT_DIR; keep absolute OUT_DIR untouched (genDir
+# already carries an absolute path in that case).
+--- a/vendor/lineage/config/BoardConfigKernel.mk
++++ b/vendor/lineage/config/BoardConfigKernel.mk
+@@ -193,10 +193,13 @@
+ endif
+ 
+ # Set the out dir for the kernel's O= arg
+-# This needs to be an absolute path, so only set this if the standard out dir isn't used
++# This needs to be an absolute path for every relative OUT_DIR (out, out-user, out-emu, ...).
++# The old condition only handled OUT_DIR_PREFIX == "out"; custom OUT_DIR values left the prefix
++# empty, so Soong's kernel-header generator passed a relative O= to `make -C` inside sbox and
++# nested the output under kernel/realme/sm6150/out-user (build failure, 2027-01-01).
+ OUT_DIR_PREFIX := $(shell echo $(OUT_DIR) | sed -e 's|/target/.*$$||g')
+ KERNEL_BUILD_OUT_PREFIX :=
+-ifeq ($(OUT_DIR_PREFIX),out)
++ifeq ($(filter /%,$(OUT_DIR)),)
+     KERNEL_BUILD_OUT_PREFIX := $(BUILD_TOP)/
+ endif
+ 
